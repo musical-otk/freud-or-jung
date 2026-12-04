@@ -2,29 +2,29 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>프로이트일까, 융일까 — 준비 중</title>
-<style>
-  html, body { margin: 0; height: 100%; }
-  body {
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(ellipse 70% 45% at 22% 8%, rgba(255,196,110,.35), transparent 70%), linear-gradient(160deg, #3a2516, #1d120a 55%, #0b0705);
-    font-family: "Gowun Batang", serif; color: #2b2217;
-  }
-  .sheet {
-    width: min(340px, 86vw); padding: 36px 28px; background: #eadcbc; transform: rotate(-1.4deg);
-    box-shadow: 0 26px 40px rgba(0,0,0,.65), inset 0 0 70px rgba(120,80,30,.35); text-align: center;
-  }
-  .tw { font-family: "Courier New", monospace; font-size: 12px; letter-spacing: .2em; }
-  h1 { font-weight: 400; font-size: 26px; line-height: 1.5; margin: 28px 0 10px; }
-  p { font-size: 14px; color: #5b4c37; margin: 0; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프로이트일까, 융일까 — 샤이닝 상담실</title>
+<meta name="description" content="오늘 밤, 당신을 맡을 선생님은? 프로이트와 융, 그리고 당신의 그림자를 알아보는 재미용 테스트. 뮤지컬 〈샤이닝〉 연계.">
+<meta name="theme-color" content="#1d120a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="프로이트일까, 융일까 — 샤이닝 상담실">
+<meta property="og:description" content="오늘 밤, 당신을 맡을 선생님은? 질문 11개로 알아보는 나의 담당 선생님과 그림자.">
+<meta property="og:url" content="https://freud-or-jung.vercel.app/">
+<meta property="og:image" content="https://freud-or-jung.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/gowun-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sheet">
-    <div class="tw">WIEN · 1907 · CASE FILE</div>
-    <h1>상담실 준비 중</h1>
-    <p>프로이트일까, 융일까 — 곧 문을 엽니다.</p>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .5"/></feComponentTransfer></filter>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</svg>
+<div class="desk" aria-hidden="true"></div>
+<main id="app" aria-live="polite"></main>
+<div class="lamp" aria-hidden="true"></div>
+<script src="content.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
