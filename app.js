@@ -137,7 +137,8 @@
       <div class="verdict">${R.title}</div>
       <p class="body">${R.body}</p>
       <div style="position:relative">
-        <div class="tw ratio">FREUD  ${bar(r.f)} ${r.f}\nJUNG   ${bar(r.j)} ${r.j}</div>
+        <div class="label" style="margin-top:14px; font-size:12px">본캐 ${QUESTIONS.length}문항 중</div>
+        <div class="tw ratio" style="margin-top:4px">FREUD  ${bar(r.f)} ${r.f}\nJUNG   ${bar(r.j)} ${r.j}</div>
         <div class="seal slam"><div class="o">${R.seal[0]}</div><div class="m">상담 완료</div><div class="o">${R.seal[1]}</div></div>
       </div>
       <hr class="dash" style="margin-top:16px">
@@ -165,9 +166,25 @@
   }
 
   /* ---------- share card (1080x1350) ---------- */
-  async function fontsReady() {
-    const fams = ['400 30px Gowun', '700 30px Gowun', '30px Typewriter', '30px CodingK', '30px Pen', '700 30px Gungseo'];
-    await Promise.all(fams.map((f) => document.fonts.load(f, "가나 Aa1")));
+  // 이미지용 글꼴은 이름을 따로 붙여 직접 불러온다. 휴대폰에서 페이지 글꼴 이름으로만 부르면
+  // 캔버스가 기본 글꼴로 그려지는 일이 있었다 (2026-12 실제 휴대폰 공유 이미지).
+  const CARD_FONTS = {
+    CardGowun: "fonts/gowun-regular.woff2",
+    CardTW: "fonts/special-elite.woff2",
+    CardTWK: "fonts/nanum-gothic-coding.woff2",
+    CardPen: "fonts/shindongyup.woff2",
+    CardGung: "fonts/chosun-gs.woff2",
+  };
+  let cardFontsLoaded = null;
+  function fontsReady() {
+    if (!cardFontsLoaded) {
+      cardFontsLoaded = Promise.all(Object.entries(CARD_FONTS).map(async ([fam, url]) => {
+        const face = new FontFace(fam, `url(${new URL(url, location.href)})`);
+        await face.load();
+        document.fonts.add(face);
+      })).catch((e) => { cardFontsLoaded = null; throw e; });
+    }
+    return cardFontsLoaded;
   }
   function wrap(ctx, text, maxW) {
     const out = []; let line = "";
@@ -210,35 +227,38 @@
     const ink = "#2b2217", soft = "#5b4c37", pen = "#1b3a8c";
     x.textBaseline = "alphabetic";
     let y = sy + 96;
-    x.fillStyle = ink; x.font = "30px Typewriter, CodingK, monospace"; x.fillText("상담 기록 · CASE No. 1216", L, y);
+    x.fillStyle = ink; x.font = "30px CardTW, CardTWK, monospace"; x.fillText("상담 기록 · CASE No. 1216", L, y);
     y += 22; x.fillRect(L, y, Rr - L, 3);
-    y += 56; x.font = "32px Typewriter, CodingK, monospace"; x.fillText("담당 : " + R.doctor, L, y);
-    y += 74; x.fillStyle = soft; x.font = "30px Gowun"; x.fillText("소견", L, y);
-    x.fillStyle = ink; x.font = "58px Gowun";
+    y += 56; x.font = "32px CardTW, CardTWK, monospace"; x.fillText("담당 : " + R.doctor, L, y);
+    y += 74; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("소견", L, y);
+    x.fillStyle = ink; x.font = "58px CardGowun";
     for (const ln of R.title.split("<br>")) { y += 78; x.fillText(ln, L, y); }
-    y += 66; x.font = "32px Typewriter, monospace";
+    y += 56; x.fillStyle = soft; x.font = "24px CardGowun"; x.fillText("본캐 9문항 중", L, y); x.fillStyle = ink;
+    y += 44; x.font = "32px CardTW, monospace";
     x.fillText(`FREUD  ${bar(r.f)} ${r.f}`, L, y); y += 46; x.fillText(`JUNG   ${bar(r.j)} ${r.j}`, L, y);
-    // seal
-    x.save(); x.translate(Rr - 120, y - 30); x.rotate(-0.25); x.strokeStyle = "rgba(168,35,27,.9)"; x.fillStyle = "rgba(168,35,27,.9)";
-    x.lineWidth = 8; x.beginPath(); x.arc(0, 0, 112, 0, Math.PI * 2); x.stroke();
-    x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 96, 0, Math.PI * 2); x.stroke();
-    x.textAlign = "center"; x.font = "22px Typewriter, monospace"; x.fillText(R.seal[0], 0, -40);
-    x.font = "700 40px Gungseo, Gowun"; x.fillText("상담 완료", 0, 14); x.font = "22px Typewriter, monospace"; x.fillText(R.seal[1], 0, 60);
-    x.globalCompositeOperation = "destination-out";
-    for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * .6})`; x.beginPath(); x.arc((Math.random() - .5) * 240, (Math.random() - .5) * 240, Math.random() * 3, 0, 7); x.fill(); }
-    x.restore();
+    // seal: 따로 그린 뒤 도장 잉크 안에서만 살짝 빠지게(종이에 구멍이 나지 않게) 해서 얹는다
+    const sc = document.createElement("canvas"); sc.width = sc.height = 260;
+    const t = sc.getContext("2d");
+    t.translate(130, 130); t.rotate(-0.25); t.strokeStyle = t.fillStyle = "#a8231b";
+    t.lineWidth = 8; t.beginPath(); t.arc(0, 0, 112, 0, Math.PI * 2); t.stroke();
+    t.lineWidth = 3; t.beginPath(); t.arc(0, 0, 96, 0, Math.PI * 2); t.stroke();
+    t.textAlign = "center"; t.font = "22px CardTW, monospace"; t.fillText(R.seal[0], 0, -40);
+    t.font = "40px CardGung, CardGowun"; t.fillText("상담 완료", 0, 14); t.font = "22px CardTW, monospace"; t.fillText(R.seal[1], 0, 60);
+    t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = "destination-out";
+    for (let i = 0; i < 140; i++) { t.fillStyle = `rgba(0,0,0,${0.15 + Math.random() * .25})`; t.beginPath(); t.arc(Math.random() * 260, Math.random() * 260, 0.6 + Math.random() * 1.4, 0, 7); t.fill(); }
+    x.globalAlpha = 0.88; x.drawImage(sc, Rr - 250, y - 160); x.globalAlpha = 1;
     x.textAlign = "left";
     y += 48; x.setLineDash([8, 7]); x.strokeStyle = "rgba(43,34,23,.45)"; x.lineWidth = 2; x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke(); x.setLineDash([]);
-    y += 60; x.fillStyle = soft; x.font = "30px Gowun"; x.fillText("융이 말한 그림자", L, y);
-    y += 70; x.fillStyle = pen; x.font = "58px Pen"; x.fillText(r.shadow.shadow, L, y);
-    x.fillStyle = "#6b5a42"; x.font = "27px Gowun";
+    y += 60; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("융이 말한 그림자", L, y);
+    y += 70; x.fillStyle = pen; x.font = "58px CardPen"; x.fillText(r.shadow.shadow, L, y);
+    x.fillStyle = "#6b5a42"; x.font = "27px CardGowun";
     for (const ln of wrap(x, r.shadow.line, Rr - L)) { y += 42; x.fillText(ln, L, y); }
-    y += 62; x.fillStyle = soft; x.font = "30px Gowun"; x.fillText("그림자 속 빛", L, y);
-    y += 70; x.fillStyle = pen; x.font = "58px Pen"; x.fillText(r.light.light, L, y);
+    y += 62; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("그림자 속 빛", L, y);
+    y += 70; x.fillStyle = pen; x.font = "58px CardPen"; x.fillText(r.light.light, L, y);
     y += 50; x.setLineDash([8, 7]); x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke(); x.setLineDash([]);
-    y += 64; x.fillStyle = ink; x.font = "32px Gowun"; x.fillText("처방 :", L, y);
-    x.fillStyle = pen; x.font = "46px Pen"; x.fillText(SHOW.title + " 관람", L + 104, y);
-    x.fillStyle = "#7a6a52"; x.font = "24px Typewriter, monospace"; x.textAlign = "center";
+    y += 64; x.fillStyle = ink; x.font = "32px CardGowun"; x.fillText("처방 :", L, y);
+    x.fillStyle = pen; x.font = "46px CardPen"; x.fillText(SHOW.title + " 관람", L + 104, y);
+    x.fillStyle = "#7a6a52"; x.font = "24px CardTW, monospace"; x.textAlign = "center";
     x.fillText(SITE_URL.replace("https://", "") + "  ·  FOR FUN, NOT A DIAGNOSIS", sx + sw / 2, sy + sh - 44);
     x.restore();
     return new Promise((res) => c.toBlob(res, "image/png"));
