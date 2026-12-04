@@ -93,13 +93,9 @@ h1 { font-weight: 400; font-size: clamp(28px, 8vw, 34px); line-height: 1.42; mar
 .small { font-size: 12.5px; line-height: 1.65; color: #6b5a42; margin-top: 4px; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
-.seal { position: absolute; width: 100px; height: 100px; right: -4px; top: -12px; border-radius: 50%; border: 4px solid var(--stamp); color: var(--stamp);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; filter: url(#rough) url(#ink); opacity: 0; z-index: 2 !important; }
-.seal::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid var(--stamp); }
-.seal .o { font: 10px Typewriter, monospace; letter-spacing: .12em; }
-.seal .m { font: 700 18px Gungseo, Gowun, serif; margin: 2px 0; }
+.seal { position: absolute; width: 112px; height: 112px; right: -10px; top: -22px; opacity: 0; z-index: 2 !important; pointer-events: none; }
 .seal.slam { animation: slam .42s cubic-bezier(.2,1.4,.4,1) .9s forwards; }
-@keyframes slam { 0% { opacity: 0; transform: scale(2.4) rotate(-30deg); } 60% { opacity: .95; transform: scale(.94) rotate(-12deg); } 100% { opacity: .92; transform: scale(1) rotate(-14deg); } }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.4) rotate(-16deg); } 60% { opacity: 1; transform: scale(.94) rotate(2deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
 .sheet.thud { animation: thud .25s ease-out 1.15s; }
 @keyframes thud { 40% { transform: rotate(var(--tilt)) translateY(2px) scale(.996); } }
 .fade-in { opacity: 0; animation: fadein .6s ease forwards; }

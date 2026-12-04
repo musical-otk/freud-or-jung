@@ -139,7 +139,7 @@
       <div style="position:relative">
         <div class="label" style="margin-top:14px; font-size:12px">본캐 ${QUESTIONS.length}문항 중</div>
         <div class="tw ratio" style="margin-top:4px">FREUD  ${bar(r.f)} ${r.f}\nJUNG   ${bar(r.j)} ${r.j}</div>
-        <div class="seal slam"><div class="o">${R.seal[0]}</div><div class="m">상담 완료</div><div class="o">${R.seal[1]}</div></div>
+        <img class="seal" alt="${R.name} 상담 완료 도장">
       </div>
       <hr class="dash" style="margin-top:16px">
       <div class="label" style="margin-top:14px">융이 말한 당신의 그림자${r.type === "F" ? ` <span style="font-size:11px">(프로이트식으로는 억압·투사)</span>` : ""}</div>
@@ -160,9 +160,39 @@
       <p class="disclaimer" style="text-align:center">재미로 즐기는 테스트이며, 심리 진단이 아닙니다.</p>
       <button class="again" id="again">↺ 처음부터 다시 하기</button>`, -0.8);
     s.classList.add("thud");
+    fontsReady().then(() => { const img = s.querySelector(".seal"); img.src = sealCanvas(R).toDataURL("image/png"); img.classList.add("slam"); }).catch(() => {});
     s.querySelector("#again").onclick = start;
     s.querySelector("#save").onclick = () => saveCard(r);
     s.querySelector("#share").onclick = () => shareCard(r);
+  }
+
+  /* 도장 하나를 그려 페이지와 공유 이미지에 똑같이 쓴다 (260x260, 이미 -14도 기울어 있음) */
+  function sealCanvas(R) {
+    const N = 260, c = document.createElement("canvas"); c.width = c.height = N;
+    const t = c.getContext("2d");
+    // 결이 고정된 잡음: 매번 같은 도장이 나오게
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const ring = (r, w, wobble) => {
+      t.lineWidth = w; t.beginPath();
+      for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / 90) {
+        const rr = r + Math.sin(a * 5 + 1) * wobble + Math.sin(a * 13) * wobble * 0.5;
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+        a === 0 ? t.moveTo(px, py) : t.lineTo(px, py);
+      }
+      t.closePath(); t.stroke();
+    };
+    t.translate(N / 2, N / 2); t.rotate(-0.25);
+    t.strokeStyle = t.fillStyle = "#a8231b";
+    ring(112, 8, 1.6); ring(96, 3, 1.1);
+    t.textAlign = "center"; t.textBaseline = "alphabetic";
+    t.font = "22px CardTW, monospace"; t.fillText(R.seal[0], 0, -40);
+    t.font = "700 42px CardGung, CardGowun"; t.fillText("상담 완료", 0, 15);
+    t.font = "22px CardTW, monospace"; t.fillText(R.seal[1], 0, 60);
+    // 잉크가 덜 묻은 곳: 도장 잉크 안에서만 살짝 빠진다(종이에는 영향 없음)
+    t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = "destination-out";
+    for (let i = 0; i < 220; i++) { t.fillStyle = `rgba(0,0,0,${0.12 + rnd() * 0.3})`; t.beginPath(); t.arc(rnd() * N, rnd() * N, 0.5 + rnd() * 1.6, 0, 7); t.fill(); }
+    t.globalCompositeOperation = "destination-in"; t.fillStyle = "rgba(0,0,0,.9)"; t.fillRect(0, 0, N, N);
+    return c;
   }
 
   /* ---------- share card (1080x1350) ---------- */
@@ -236,17 +266,8 @@
     y += 56; x.fillStyle = soft; x.font = "24px CardGowun"; x.fillText("본캐 9문항 중", L, y); x.fillStyle = ink;
     y += 44; x.font = "32px CardTW, monospace";
     x.fillText(`FREUD  ${bar(r.f)} ${r.f}`, L, y); y += 46; x.fillText(`JUNG   ${bar(r.j)} ${r.j}`, L, y);
-    // seal: 따로 그린 뒤 도장 잉크 안에서만 살짝 빠지게(종이에 구멍이 나지 않게) 해서 얹는다
-    const sc = document.createElement("canvas"); sc.width = sc.height = 260;
-    const t = sc.getContext("2d");
-    t.translate(130, 130); t.rotate(-0.25); t.strokeStyle = t.fillStyle = "#a8231b";
-    t.lineWidth = 8; t.beginPath(); t.arc(0, 0, 112, 0, Math.PI * 2); t.stroke();
-    t.lineWidth = 3; t.beginPath(); t.arc(0, 0, 96, 0, Math.PI * 2); t.stroke();
-    t.textAlign = "center"; t.font = "22px CardTW, monospace"; t.fillText(R.seal[0], 0, -40);
-    t.font = "40px CardGung, CardGowun"; t.fillText("상담 완료", 0, 14); t.font = "22px CardTW, monospace"; t.fillText(R.seal[1], 0, 60);
-    t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = "destination-out";
-    for (let i = 0; i < 140; i++) { t.fillStyle = `rgba(0,0,0,${0.15 + Math.random() * .25})`; t.beginPath(); t.arc(Math.random() * 260, Math.random() * 260, 0.6 + Math.random() * 1.4, 0, 7); t.fill(); }
-    x.globalAlpha = 0.88; x.drawImage(sc, Rr - 250, y - 160); x.globalAlpha = 1;
+    // seal: 페이지와 같은 sealCanvas() 를 그대로 얹는다
+    x.drawImage(sealCanvas(R), Rr - 250, y - 160);
     x.textAlign = "left";
     y += 48; x.setLineDash([8, 7]); x.strokeStyle = "rgba(43,34,23,.45)"; x.lineWidth = 2; x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke(); x.setLineDash([]);
     y += 60; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("융이 말한 그림자", L, y);
