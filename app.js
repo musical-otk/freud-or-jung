@@ -147,7 +147,7 @@
       <div class="small">${r.shadow.line}</div>
       <div class="label" style="margin-top:14px">그림자 속 빛</div>
       <div class="pen shadow-name fade-in" style="animation-delay:1.9s">${r.light.light}</div>
-      <div class="small">부러움은 아직 꺼내지 않은 내 모습일 수 있습니다.</div>
+      <div class="small">부러움은 아직 꺼내지 않은 내 모습일 수 있습니다.<br><span style="font-size:11px; color:var(--ink-faint)">후대 융 학파의 해석</span></div>
       <hr class="dash" style="margin-top:14px">
       <div style="font-size:14px; margin-top:12px">다음 상담 : <span class="pen" style="font-size:21px">${SHOW.title}에서</span></div>
       <div class="coffee" style="left:-64px; bottom:130px; width:130px; height:130px"></div>
@@ -157,7 +157,7 @@
         <button class="btn dark" id="share">X에 공유</button>
       </div>
       <div class="show-info">${SHOW.title} · ${SHOW.dates}<br>${SHOW.venue} · <a href="${SHOW.link}" target="_blank" rel="noopener">${SHOW.linkLabel} ›</a></div>
-      <p class="disclaimer">재미로 즐기는 테스트이며, 심리 진단이 아닙니다.<br>문항은 프로이트와 융의 원전, 미국심리학회(APA) 심리학 사전을 바탕으로 만들었습니다. 다만 두 사람의 이론은 상당 부분 과학적으로 검증되지 않았습니다.<br>'그림자'는 융의 개념이며, 부러움을 '아직 꺼내지 않은 내 모습'으로 보는 해석은 후대 융 학파의 것입니다.</p>
+      <p class="disclaimer" style="text-align:center">재미로 즐기는 테스트이며, 심리 진단이 아닙니다.</p>
       <button class="again" id="again">↺ 처음부터 다시 하기</button>`, -0.8);
     s.classList.add("thud");
     s.querySelector("#again").onclick = start;
