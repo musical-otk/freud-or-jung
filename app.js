@@ -48,7 +48,7 @@
       <div class="muted" style="font-size:14px; margin-top:12px">뮤지컬 〈샤이닝〉 상담실</div>
       <h1>오늘 밤,<br>당신을 맡을<br>선생님은?</h1>
       <div class="pen note">프로이트 선생님일까, 융 선생님일까</div>
-      <p class="story muted">1907년, 처음 만나 열세 시간을 쉬지 않고 이야기한 두 사람은 6년 뒤 각자의 길을 갑니다. 당신의 마음은 누구의 진료실로 향할까요?</p>
+      <p class="story muted">1907년, 처음 만나 열세 시간을 쉬지 않고 이야기한 두 사람은 6년 뒤 각자의 길을 갑니다. 당신의 마음은 누구의 상담실로 향할까요?</p>
       <div class="spacer"></div>
       <hr class="dash">
       <div class="tw meta">PATIENT : ____________<br>QUESTIONS : ${TOTAL} &nbsp;·&nbsp; 2 MIN</div>
@@ -76,7 +76,7 @@
       ? `<div class="pen kicker">이번엔 조금 다른 질문입니다. 떠오르는 대로.</div>`
       : d.kind === "light" ? `<div class="pen kicker">마지막 질문입니다.</div>` : "";
     const s = await mount(`
-      <div class="tw head"><span>${d.kind === "main" ? "문진표" : "추가 문진"} · Q.${pad(i + 1)}</span><span>${pad(i + 1)} / ${pad(TOTAL)}</span></div>
+      <div class="tw head"><span>${d.kind === "main" ? "상담 질문지" : "추가 질문"} · Q.${pad(i + 1)}</span><span>${pad(i + 1)} / ${pad(TOTAL)}</span></div>
       <hr class="rule">
       ${kicker}
       <div class="q" style="${kicker ? "margin-top:18px" : ""}"><span class="qt"></span><span class="caret"></span></div>
@@ -86,7 +86,7 @@
       <div class="spacer"></div>
       <div class="pen penline"></div>
       <div class="row" style="justify-content:space-between; align-items:center">
-        <button class="tw back" ${i === 0 ? "disabled style=visibility:hidden" : ""}>← 이전 장</button>
+        <button class="back" ${i === 0 ? "disabled style=visibility:hidden" : ""}>← 이전 장</button>
         <span class="tw" style="font-size:12px; color:var(--ink-faint)">— turn the page —</span>
       </div>`);
     const qt = s.querySelector(".qt"), caret = s.querySelector(".caret"), opts = s.querySelector(".opts");
@@ -133,7 +133,7 @@
       <div class="tw" style="font-size:13px; letter-spacing:.12em; margin-top:6px">상담 기록 · CASE No. 1216</div>
       <hr class="rule">
       <div class="tw" style="font-size:14px; margin-top:12px">담당 : ${R.doctor}</div>
-      <div class="label" style="margin-top:24px">소견</div>
+      <div class="label" style="margin-top:24px">선생님의 메모</div>
       <div class="verdict">${R.title}</div>
       <p class="body">${R.body}</p>
       <div style="position:relative">
@@ -149,7 +149,7 @@
       <div class="pen shadow-name fade-in" style="animation-delay:1.9s">${r.light.light}</div>
       <div class="small">부러움은 아직 꺼내지 않은 내 모습일 수 있습니다.</div>
       <hr class="dash" style="margin-top:14px">
-      <div style="font-size:14px; margin-top:12px">처방 : <span class="pen" style="font-size:21px">${SHOW.title} 관람</span></div>
+      <div style="font-size:14px; margin-top:12px">다음 상담 : <span class="pen" style="font-size:21px">${SHOW.title}에서</span></div>
       <div class="coffee" style="left:-64px; bottom:130px; width:130px; height:130px"></div>
       <div class="spacer"></div>
       <div class="row" style="margin-top:18px">
@@ -158,7 +158,7 @@
       </div>
       <div class="show-info">${SHOW.title} · ${SHOW.dates}<br>${SHOW.venue} · <a href="${SHOW.link}" target="_blank" rel="noopener">${SHOW.linkLabel} ›</a></div>
       <p class="disclaimer">재미로 즐기는 테스트이며, 심리 진단이 아닙니다.<br>문항은 프로이트와 융의 원전, 미국심리학회(APA) 심리학 사전을 바탕으로 만들었습니다. 다만 두 사람의 이론은 상당 부분 과학적으로 검증되지 않았습니다.<br>'그림자'는 융의 개념이며, 부러움을 '아직 꺼내지 않은 내 모습'으로 보는 해석은 후대 융 학파의 것입니다.</p>
-      <button class="tw again" id="again">↺ 다시 상담받기</button>`, -0.8);
+      <button class="again" id="again">↺ 다시 상담받기</button>`, -0.8);
     s.classList.add("thud");
     s.querySelector("#again").onclick = start;
     s.querySelector("#save").onclick = () => saveCard(r);
@@ -230,7 +230,7 @@
     x.fillStyle = ink; x.font = "30px CardTW, CardTWK, monospace"; x.fillText("상담 기록 · CASE No. 1216", L, y);
     y += 22; x.fillRect(L, y, Rr - L, 3);
     y += 56; x.font = "32px CardTW, CardTWK, monospace"; x.fillText("담당 : " + R.doctor, L, y);
-    y += 74; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("소견", L, y);
+    y += 74; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("선생님의 메모", L, y);
     x.fillStyle = ink; x.font = "58px CardGowun";
     for (const ln of R.title.split("<br>")) { y += 78; x.fillText(ln, L, y); }
     y += 56; x.fillStyle = soft; x.font = "24px CardGowun"; x.fillText("본캐 9문항 중", L, y); x.fillStyle = ink;
@@ -256,8 +256,8 @@
     y += 62; x.fillStyle = soft; x.font = "30px CardGowun"; x.fillText("그림자 속 빛", L, y);
     y += 70; x.fillStyle = pen; x.font = "58px CardPen"; x.fillText(r.light.light, L, y);
     y += 50; x.setLineDash([8, 7]); x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke(); x.setLineDash([]);
-    y += 64; x.fillStyle = ink; x.font = "32px CardGowun"; x.fillText("처방 :", L, y);
-    x.fillStyle = pen; x.font = "46px CardPen"; x.fillText(SHOW.title + " 관람", L + 104, y);
+    y += 64; x.fillStyle = ink; x.font = "32px CardGowun"; x.fillText("다음 상담 :", L, y); const lw = x.measureText("다음 상담 : ").width;
+    x.fillStyle = pen; x.font = "46px CardPen"; x.fillText(SHOW.title + "에서", L + lw + 6, y);
     x.fillStyle = "#7a6a52"; x.font = "24px CardTW, monospace"; x.textAlign = "center";
     x.fillText(SITE_URL.replace("https://", "") + "  ·  FOR FUN, NOT A DIAGNOSIS", sx + sw / 2, sy + sh - 44);
     x.restore();
